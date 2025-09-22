@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Result Grading System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      background-color: #3f51b5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 8px;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #result {
+      background-color: #fff;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h2>🎓 Student Result Grading System</h2>
+  <div class="container">
+    <label for="score">Exam Score (0 - 100):</label>
+    <input type="number" id="score" min="0" max="100" placeholder="Enter exam score">
+
+    <label for="attendance">Attendance (%):</label>
+    <input type="number" id="attendance" min="0" max="100" placeholder="Enter attendance %">
+
+    <button onclick="calculateResult()">Get Result</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateResult() {
+      const score = parseFloat(document.getElementById("score").value);
+      const attendance = parseFloat(document.getElementById("attendance").value);
+      let output = "";
+
+      // 1. Validate score input
+      if (isNaN(score)) {
+        document.getElementById("result").innerHTML = "❌ Please enter a valid score.";
+        return;
+      }
+
+      // 2. Pass/Fail
+      const status = (score >= 35) ? "✅ Pass" : "❌ Fail";
+      output += `<strong>Status:</strong> ${status}<br>`;
+
+      // 3. Grade assignment
+      let grade;
+      if (score >= 90) {
+        grade = "A";
+      } else if (score >= 75) {
+        grade = "B";
+      } else if (score >= 50) {
+        grade = "C";
+      } else {
+        grade = "F";
+      }
+      output += `<strong>Grade:</strong> ${grade}<br>`;
+
+      // 4. Award based on grade (switch)
+      let award;
+      switch (grade) {
+        case "A":
+          award = "🥇 Gold Medal";
+          break;
+        case "B":
+          award = "🥈 Silver Medal";
+          break;
+        case "C":
+          award = "📜 Certificate";
+          break;
+        default:
+          award = "❌ Try Again";
+      }
+      output += `<strong>Award:</strong> ${award}<br>`;
+
+      // 5. Scholarship (ternary)
+      const scholarship = (score >= 90) ? "🎉 Scholarship Eligible" : "❌ Not Eligible for Scholarship";
+      output += `<strong>Scholarship:</strong> ${scholarship}<br>`;
+
+      // 6. Best Student Award (logical &&)
+      if (score >= 90 && attendance >= 80) {
+        output += `<strong>🏆 Best Student Award: </strong>Yes<br>`;
+      } else {
+        output += `<strong>🏆 Best Student Award: </strong>No<br>`;
+      }
+
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
